@@ -1,0 +1,11 @@
+ID;city;street;building;country;businessPartner_ID
+f9b74bf1-c577-4330-ac7a-8e27bb756ea6;New York;5th Avenue;101;USA;f9b74bf1-c577-4330-ac7a-8e27bb756ea6
+0f9b2249-8115-4eba-93b6-164abaa4a3fa;Los Angeles;Sunset Boulevard;202;USA;0f9b2249-8115-4eba-93b6-164abaa4a3fa
+e455693a-782c-49ea-a0d2-0034a813ee6e;Chicago;Michigan Avenue;303;USA;e455693a-782c-49ea-a0d2-0034a813ee6e
+0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b;Houston;Main Street;404;USA;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+2adbcf54-51c0-4ceb-a54e-580bd3b2547e;Phoenix;Camelback Road;505;USA;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+5f4233fe-c706-4eee-8cc4-bc08e62faf4b;city2677;street4232;building966;country8628;0f9b2249-8115-4eba-93b6-164abaa4a3fa
+b663fa1d-8c05-42f8-ac25-3faef52f3736;city769;street4062;building7330;country5850;f9b74bf1-c577-4330-ac7a-8e27bb756ea6
+7126afd2-239c-4358-89c3-3cef0c54815b;city821;street7974;building9257;country9605;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+586a90d6-028f-4ec1-8644-4887066ca155;city5823;street737;building5738;country1703;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+2fe6f784-63d5-47a9-818d-84fe1a0e04dc;city1080;street9143;building5453;country6727;f9b74bf1-c577-4330-ac7a-8e27bb756ea6

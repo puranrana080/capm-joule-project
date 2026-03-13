@@ -1,0 +1,11 @@
+ID;employeeID;employeeName;employeeSalary;department
+f9b74bf1-c577-4330-ac7a-8e27bb756ea6;E001;Alice Johnson;75000.00;Engineering
+0f9b2249-8115-4eba-93b6-164abaa4a3fa;E002;Bob Smith;68000.00;Marketing
+e455693a-782c-49ea-a0d2-0034a813ee6e;E003;Charlie Brown;72000.00;Sales
+0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b;E004;Diana Prince;80000.00;Human Resources
+2adbcf54-51c0-4ceb-a54e-580bd3b2547e;E005;Edward Norton;65000.00;IT
+c67a88cb-6218-4931-814c-ee679ad31465;employeeID1965;employeeName3584;14801930.40;department8949
+d02b4d6d-895d-4079-9121-9dda1e949146;employeeID4157;employeeName3673;40233853.03;department8051
+d67c6791-bf27-4e4b-be38-ef0f125a287a;employeeID4088;employeeName4363;78030103.93;department8152
+ab73d39c-4792-497d-a5a5-a6e30d00c27b;employeeID7002;employeeName3700;52054365.37;department8118
+8cacf595-9c12-4336-b9aa-c17242ed88c6;employeeID8272;employeeName3122;57042115.52;department9137

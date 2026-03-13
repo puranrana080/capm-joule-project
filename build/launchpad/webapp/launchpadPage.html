@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{appTitle}}</title>
+
+        <script>
+            window["sap-ushell-config"] = {
+  "defaultRenderer": "fiori2",
+  "renderers": {
+    "fiori2": {
+      "componentData": {
+        "config": {
+          "enableSearch": false
+        }
+      }
+    }
+  },
+  "applications": {
+    "demoaddress-display": {
+      "title": "Address",
+      "description": "My BP Address",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demoaddress-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.address"
+    },
+    "demobusinesspartner-display": {
+      "title": "Business Partner",
+      "description": "My Business Partner",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demobusinesspartner-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.businesspartner"
+    },
+    "demoemployee-display": {
+      "title": "Employee",
+      "description": "My Employees",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demoemployee-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.employee"
+    },
+    "demoproducts-display": {
+      "title": "Products",
+      "description": "My Products",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demoproducts-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.products"
+    },
+    "demopurchaseorderitems-display": {
+      "title": "PurchaseOrderItems",
+      "description": "My PurchaseOrderItems",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demopurchaseorderitems-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.purchaseorderitems"
+    },
+    "demopurchaseorders-display": {
+      "title": "Purchase Orders",
+      "description": "My Purchase Orders",
+      "applicationType": "URL",
+      "navigationMode": "newWindowThenEmbedded",
+      "url": "../lcapDemo.demopurchaseorders-0.0.1",
+      "additionalInformation": "SAPUI5.Component=demo.purchaseorders"
+    }
+  }
+};
+        </script>
+        <link rel="stylesheet" href="assets/launchpad.css">
+        <script src="https://ui5.sap.com/1.136.9/test-resources/sap/ushell/bootstrap/sandbox.js"></script>
+        <script
+            src="https://ui5.sap.com/1.136.9/resources/sap-ui-core.js"
+            data-sap-ui-libs="sap.m, sap.ushell, sap.fe.templates"
+            data-sap-ui-compatVersion="edge"
+            data-sap-ui-theme="sap_horizon"
+            data-sap-ui-frameOptions="allow"
+            data-sap-ui-bindingSyntax="complex"
+            data-sap-ui-xx-viewCache="false"
+        ></script>
+        <script>
+            sap.ui.getCore().attachInit(function() {
+                sap.ushell.Container.createRenderer("fiori2", true).then(function(oRenderer) {
+                  oRenderer.placeAt('content');
+                });
+            });
+        </script>
+    </head>
+    <body class="sapUiBody" id="content"></body>
+</html>

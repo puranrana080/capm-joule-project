@@ -1,0 +1,2 @@
+sap.ui.define(["sap/fe/test/JourneyRunner","demo/address/test/integration/pages/AddressList","demo/address/test/integration/pages/AddressObjectPage"],function(e,s,t){"use strict";var d=new e({launchUrl:sap.ui.require.toUrl("demo/address")+"/test/flpSandbox.html#demoaddress-tile",pages:{onTheAddressList:s,onTheAddressObjectPage:t},async:true});return d});
+//# sourceMappingURL=JourneyRunner.js.map

@@ -1,0 +1,11 @@
+ID;productID;category;description;price;dimensions;Supplier_ID
+f9b74bf1-c577-4330-ac7a-8e27bb756ea6;P001;Electronics;High-quality laptop;1200.00;15x10x1;f9b74bf1-c577-4330-ac7a-8e27bb756ea6
+0f9b2249-8115-4eba-93b6-164abaa4a3fa;P002;Furniture;Ergonomic office chair;300.00;24x24x36;0f9b2249-8115-4eba-93b6-164abaa4a3fa
+e455693a-782c-49ea-a0d2-0034a813ee6e;P003;Office Supplies;Pack of printer paper;20.00;8.5x11;e455693a-782c-49ea-a0d2-0034a813ee6e
+0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b;P004;Electronics;Wireless mouse;50.00;5x3;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+2adbcf54-51c0-4ceb-a54e-580bd3b2547e;P005;Furniture;Standing desk;450.00;48x30x5;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+64bb276e-f4b6-471e-a17c-6a9328ba7fc7;productID9229;category2275;description2451;34931940.05;dimensions4853;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+75ff9126-6dde-46d9-80c1-112fb7af2eb8;productID9661;category2617;description3932;28446164.82;dimensions6653;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+a47e617b-4f50-4435-974b-cbdda49b69e2;productID775;category8537;description5928;65278674.21;dimensions9274;0f9b2249-8115-4eba-93b6-164abaa4a3fa
+cdab0120-d232-4daf-9db1-324d74d07685;productID9739;category903;description6450;51910546.78;dimensions6678;c8ffc312-6b02-43a1-b714-e6b690de0eff
+fb8fd016-e1e2-4e4a-9eb8-9605a1cf3f0e;productID6749;category6277;description6485;90289264.81;dimensions6082;f9b74bf1-c577-4330-ac7a-8e27bb756ea6

@@ -1,0 +1,323 @@
+_schema-version: '3.1'
+ID: Demo
+version: 1.0.0
+description: A simple CAP project.
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+  subdomain: 93967dc5trial
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - rm -rf build/dist
+        - mkdir -p build/dist
+        - rm -rf build/ui-deployer
+        - mkdir -p build/ui-deployer
+    - builder: custom
+      commands:
+        - npm install --production
+        - >-
+          bash -c "cds -v | grep 'cds-dk' || npm i --production --no-save
+          @sap/cds-dk"
+        - bash -c "export PATH=$PATH:$(pwd)/node_modules/.bin"
+        - cds build --production
+  after-all:
+    - builder: custom
+      commands:
+        - npm install
+modules:
+  - name: Demo-demo.address
+    type: html5
+    path: app/demo.address
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/demoaddress.zip *"
+      _artifactName: demoaddress.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-demo.businesspartner
+    type: html5
+    path: app/demo.businesspartner
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/demobusinesspartner.zip *"
+      _artifactName: demobusinesspartner.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-demo.employee
+    type: html5
+    path: app/demo.employee
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/demoemployee.zip *"
+      _artifactName: demoemployee.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-demo.products
+    type: html5
+    path: app/demo.products
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/demoproducts.zip *"
+      _artifactName: demoproducts.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-demo.purchaseorderitems
+    type: html5
+    path: app/demo.purchaseorderitems
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - >-
+          bash -c "cd dist && npx bestzip ../dist-zip/demopurchaseorderitems.zip
+          *"
+      _artifactName: demopurchaseorderitems.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-demo.purchaseorders
+    type: html5
+    path: app/demo.purchaseorders
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/demopurchaseorders.zip *"
+      _artifactName: demopurchaseorders.zip
+      supported-platforms: []
+      build-result: dist-zip
+  - name: Demo-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm
+      ignore:
+        - node_modules
+        - package-lock.json
+    requires:
+      - name: Demo-service-uaa
+      - name: Demo-service-db
+  - name: Demo-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      memory: 256MB
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    build-parameters:
+      builder: npm
+      ignore:
+        - node_modules
+        - package-lock.json
+    requires:
+      - name: Demo-service-uaa
+      - name: Demo-service-db
+      - name: Demo-service-destination
+      - name: Demo-service-metadata
+      - name: Demo-service-connectivity
+      - name: Demo-service-logs
+  - name: Demo-aux-destinations
+    type: com.sap.application.content
+    parameters:
+      content:
+        subaccount:
+          existing_destinations_policy: update
+          destinations:
+            - Authentication: OAuth2UserTokenExchange
+              Name: Demo-service-uaa
+              ServiceInstanceName: Demo-uaa
+              ServiceKeyName: Demo-uaa-key
+              sap.cloud.service: lcap.Demo
+            - Authentication: OAuth2UserTokenExchange
+              Name: Demo-app-srv
+              TokenServiceInstanceName: Demo-uaa
+              TokenServiceKeyName: Demo-uaa-key
+              URL: ~{srv-api/srv-url}
+              sap.cloud.service: lcap.Demo
+            - Name: Demo-service-html5-apps-repo-host
+              ServiceInstanceName: Demo-html5-apps-repo-host
+              ServiceKeyName: Demo-html5-apps-repo-host-key
+              sap.cloud.service: lcap.Demo
+            - Authentication: OAuth2UserTokenExchange
+              Name: Demo-demoSrv
+              TokenServiceInstanceName: Demo-uaa
+              TokenServiceKeyName: Demo-uaa-key
+              URL: ~{srv-api/srv-url}/service/demo
+              sap.cloud.service: lcap.Demo
+              sap.applicationdevelopment.actions.enabled: true
+              sap.build.usage: CAP
+              sap.processautomation.enabled: true
+              HTML5.DynamicDestination: true
+              WebIDEEnabled: true
+              MobileEnabled: true
+              AppgyverEnabled: true
+    build-parameters:
+      no-source: true
+    requires:
+      - name: Demo-service-uaa
+        parameters:
+          service-key:
+            name: Demo-uaa-key
+      - name: srv-api
+      - name: Demo-service-html5-apps-repo-host
+        parameters:
+          service-key:
+            name: Demo-html5-apps-repo-host-key
+      - name: Demo-service-destination
+        parameters:
+          content-target: true
+  - name: Demo-launchpad
+    type: html5
+    path: build/launchpad
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - bash -c "cd dist && npx bestzip ../../../build/dist/launchpad.zip *"
+        - rm -rf dist
+      _artifactName: launchpad.zip
+      supported-platforms: []
+      build-result: ../../build/dist
+  - name: Demo-aux-ui-deployer
+    type: com.sap.application.content
+    path: build/ui-deployer
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: Demo-demo.address
+          artifacts:
+            - demoaddress.zip
+          target-path: resources
+        - name: Demo-demo.businesspartner
+          artifacts:
+            - demobusinesspartner.zip
+          target-path: resources
+        - name: Demo-demo.employee
+          artifacts:
+            - demoemployee.zip
+          target-path: resources
+        - name: Demo-demo.products
+          artifacts:
+            - demoproducts.zip
+          target-path: resources
+        - name: Demo-demo.purchaseorderitems
+          artifacts:
+            - demopurchaseorderitems.zip
+          target-path: resources
+        - name: Demo-demo.purchaseorders
+          artifacts:
+            - demopurchaseorders.zip
+          target-path: resources
+        - name: Demo-launchpad
+          artifacts:
+            - launchpad.zip
+          target-path: resources
+    requires:
+      - name: Demo-service-html5-apps-repo-host
+        parameters:
+          content-target: true
+resources:
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-uaa
+    parameters:
+      service: xsuaa
+      service-plan: application
+      service-name: Demo-uaa
+      path: xs-security.json
+      config:
+        oauth2-configuration:
+          redirect-uris:
+            - https://${subdomain}.launchpad.${default-domain}/login/*
+            - https://${subdomain}.${default-domain}/login/*
+          credential-types:
+            - binding-secret
+            - x509
+        xsappname: Demo-${space}
+        role-collections: []
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-db
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      service-name: Demo-db
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-destination
+    parameters:
+      service: destination
+      service-plan: lite
+      service-name: Demo-destination
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+  - type: org.cloudfoundry.user-provided-service
+    name: Demo-service-metadata
+    parameters:
+      service: metadata
+      service-plan: standard
+      service-name: Demo-metadata
+      config:
+        default-domain: ${default-domain}
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-connectivity
+    parameters:
+      service: connectivity
+      service-plan: lite
+      service-name: Demo-connectivity
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-logs
+    parameters:
+      service: application-logs
+      service-plan: lite
+      service-name: Demo-logs
+  - type: org.cloudfoundry.managed-service
+    name: Demo-service-html5-apps-repo-host
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+      service-name: Demo-html5-apps-repo-host

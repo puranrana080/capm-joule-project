@@ -1,0 +1,1 @@
+using demoSrv as service from '../../srv/service';

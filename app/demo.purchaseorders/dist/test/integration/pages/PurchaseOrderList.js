@@ -1,0 +1,2 @@
+sap.ui.define(["sap/fe/test/ListReport"],function(e){"use strict";var r={actions:{},assertions:{}};return new e({appId:"demo.purchaseorders",componentId:"PurchaseOrderList",contextPath:"/PurchaseOrder"},r)});
+//# sourceMappingURL=PurchaseOrderList.js.map

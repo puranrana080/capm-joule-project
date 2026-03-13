@@ -1,0 +1,11 @@
+ID;email;phoneNumber;companyName;address_ID
+f9b74bf1-c577-4330-ac7a-8e27bb756ea6;contact1@example.com;123-456-7890;Tech Innovations;f9b74bf1-c577-4330-ac7a-8e27bb756ea6
+0f9b2249-8115-4eba-93b6-164abaa4a3fa;contact2@example.com;234-567-8901;Creative Solutions;0f9b2249-8115-4eba-93b6-164abaa4a3fa
+e455693a-782c-49ea-a0d2-0034a813ee6e;contact3@example.com;345-678-9012;Global Enterprises;e455693a-782c-49ea-a0d2-0034a813ee6e
+0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b;contact4@example.com;456-789-0123;Future Tech;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+2adbcf54-51c0-4ceb-a54e-580bd3b2547e;contact5@example.com;567-890-1234;NextGen Corp;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+2892fa2b-c209-44e7-a9ff-f3f25e522fe4;email8797;phoneNumber6807;companyName1776;0bd5a49a-2a0d-4796-83c7-7c4f6dd3cd4b
+0537a87c-eaaa-445b-9475-d5f4576df367;email6364;phoneNumber7790;companyName9636;f9b74bf1-c577-4330-ac7a-8e27bb756ea6
+5496b32b-6185-4aa9-ba13-869fbe2e73d3;email7092;phoneNumber9372;companyName4521;2adbcf54-51c0-4ceb-a54e-580bd3b2547e
+e0ec220b-2ea3-459c-bedb-154723d40964;email7262;phoneNumber2037;companyName8947;5f4233fe-c706-4eee-8cc4-bc08e62faf4b
+c8ffc312-6b02-43a1-b714-e6b690de0eff;email1284;phoneNumber1867;companyName3242;b663fa1d-8c05-42f8-ac25-3faef52f3736

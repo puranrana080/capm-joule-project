@@ -1,0 +1,2 @@
+sap.ui.define(["sap/fe/test/JourneyRunner","demo/businesspartner/test/integration/pages/BusinessPartnerList","demo/businesspartner/test/integration/pages/BusinessPartnerObjectPage"],function(e,s,n){"use strict";var t=new e({launchUrl:sap.ui.require.toUrl("demo/businesspartner")+"/test/flpSandbox.html#demobusinesspartner-tile",pages:{onTheBusinessPartnerList:s,onTheBusinessPartnerObjectPage:n},async:true});return t});
+//# sourceMappingURL=JourneyRunner.js.map

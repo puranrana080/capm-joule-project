@@ -1,0 +1,2 @@
+sap.ui.define(["sap/fe/test/JourneyRunner","demo/purchaseorderitems/test/integration/pages/PurchaseOrderItemsList","demo/purchaseorderitems/test/integration/pages/PurchaseOrderItemsObjectPage"],function(e,r,t){"use strict";var s=new e({launchUrl:sap.ui.require.toUrl("demo/purchaseorderitems")+"/test/flpSandbox.html#demopurchaseorderitems-tile",pages:{onThePurchaseOrderItemsList:r,onThePurchaseOrderItemsObjectPage:t},async:true});return s});
+//# sourceMappingURL=JourneyRunner.js.map
